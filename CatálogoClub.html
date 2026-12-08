@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Catálogo Club</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark;
+--bg:#0a0a0a;--surface:#121212;--hover:#181818;--text:#f2f2f2;--muted:#8a8a8a;--accent:#2ecc71;--accent-text:#04140a;--border:#242424}
+:root[data-theme="light"]{color-scheme:light;--bg:#ffffff;--surface:#f7f7f7;--hover:#f0f0f0;--text:#111;--muted:#6b6b6b;--accent:#16a34a;--accent-text:#fff;--border:#e6e6e6}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5;transition:background .2s,color .2s}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+h1,h2,h3,p{margin:0}
+button{font:inherit;cursor:pointer;border:0;border-radius:8px;padding:9px 14px;background:var(--accent);color:var(--accent-text);font-weight:600}
+button.ghost{background:transparent;color:var(--text);border:1px solid var(--border);font-weight:500}
+button.ghost:hover{border-color:var(--accent)}
+input,textarea{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font:inherit;margin-top:8px}
+input:focus,textarea:focus{outline:1px solid var(--accent)}
+.muted{color:var(--muted)}
+.hidden{display:none!important}
+.dot{color:var(--accent)}
+
+/* login */
+#login{min-height:90vh;display:flex;align-items:center;justify-content:center;padding:16px;position:relative;text-align:center}
+#login .box{width:100%;max-width:320px}
+.brand{font-weight:700;letter-spacing:-.02em;font-size:1.1rem}
+#login .brand{font-size:1.6rem;margin-bottom:6px}
+#err{color:#ef4444;min-height:1.4em;margin:8px 0 0;font-size:.88rem}
+.themebtn{position:absolute;top:16px;right:16px}
+
+/* shell */
+#app{display:flex;min-height:100vh}
+aside{width:230px;flex-shrink:0;border-right:1px solid var(--border);padding:22px 14px;display:flex;flex-direction:column;gap:22px;position:sticky;top:env(safe-area-inset-top,0px);height:100vh;align-self:flex-start}
+aside .brand{padding:0 10px}
+.menu{display:flex;flex-direction:column;gap:2px}
+.nav{display:flex;align-items:center;gap:10px;background:transparent;color:var(--muted);text-align:left;font-weight:500;padding:10px;border-radius:8px}
+.nav:hover{background:var(--hover);color:var(--text)}
+.nav.on{background:var(--surface);color:var(--text)}
+.nav.on .ic{color:var(--accent)}
+.ic{width:18px;text-align:center}
+.foot{margin-top:auto;display:flex;flex-direction:column;gap:8px}
+.foot button{text-align:left}
+.top{display:none}
+main{flex:1;min-width:0;padding:44px 40px 60px;max-width:860px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:24px}
+.head h1{font-size:1.7rem;letter-spacing:.01em;text-transform:uppercase}
+.head p{margin-top:4px}
+
+/* list */
+.row{display:flex;align-items:center;gap:14px;padding:16px 4px;border-bottom:1px solid var(--border)}
+.num{width:28px;color:var(--muted);font-variant-numeric:tabular-nums;font-size:.9rem}
+.chk{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--border);background:transparent;padding:0;flex-shrink:0;color:var(--accent-text);font-size:.75rem;line-height:1}
+.chk.on{background:var(--accent);border-color:var(--accent)}
+.body{flex:1;min-width:0}
+.body h3{font-size:1rem;font-weight:600;text-transform:uppercase;letter-spacing:.02em}
+.body p{color:var(--muted);font-size:.9rem;white-space:pre-wrap;margin-top:2px}
+.row.done h3{color:var(--muted);text-decoration:line-through}
+.act{display:flex;gap:6px;align-items:center}
+.act a{color:var(--accent);text-decoration:none;font-weight:600;font-size:.9rem;padding:6px 10px}
+.x{background:transparent;color:var(--muted);padding:6px 8px;font-weight:400}
+.x:hover{color:#ef4444}
+.empty{padding:40px 0;color:var(--muted)}
+.panel{border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:20px;background:var(--surface)}
+
+/* home */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:28px}
+.stat{border:1px solid var(--border);border-radius:12px;padding:18px;background:var(--surface);cursor:pointer;text-align:left;color:var(--text);font-weight:400}
+.stat:hover{border-color:var(--accent)}
+.stat b{display:block;font-size:1.8rem;letter-spacing:-.03em}
+.bar{height:6px;background:var(--border);border-radius:99px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+
+/* animações */
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideIn{from{opacity:0;transform:translateX(-22px)}to{opacity:1;transform:none}}
+@keyframes leave{to{opacity:0;transform:scale(.92) translateY(-12px)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+@keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.3)}100%{transform:scale(1)}}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+button{position:relative;overflow:hidden;transition:transform .15s,background .2s,border-color .2s,color .2s}
+button:active{transform:scale(.95)}
+.ripple{position:absolute;border-radius:50%;background:currentColor;opacity:.28;transform:scale(0);animation:rip .6s ease-out forwards;pointer-events:none}
+#login .box{animation:fadeUp .7s ease both}
+#login.leaving .box{animation:leave .45s ease forwards}
+#pw.shake{animation:shake .4s}
+#app.enter aside{animation:slideIn .6s ease both}
+#app.enter main,#app.enter .top,#app.enter .tabbar{animation:fadeIn .7s .15s ease both}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease;transition-delay:var(--d,0s)}
+.reveal.in{opacity:1;transform:none}
+.row{transition:background .2s}
+.row:hover{background:var(--hover)}
+.stat{transition:transform .2s,border-color .2s}
+.stat:hover{transform:translateY(-4px)}
+aside .nav:hover{transform:translateX(4px)}
+.chk.pop{animation:pop .35s}
+#sp{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;height:3px;z-index:40;background:var(--accent);transform-origin:left;transform:scaleX(0)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+@media (max-width:760px){
+ aside{display:none}
+ .top{display:flex;justify-content:space-between;align-items:center;position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--border);padding:12px 16px}
+ #app{flex-direction:column}
+ main{padding:24px 16px 100px}
+ .stats{grid-template-columns:1fr}
+ .tabbar{display:flex!important}
+}
+.tabbar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--bg);border-top:1px solid var(--border);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px))}
+.tabbar .nav{flex:1;flex-direction:column;gap:2px;font-size:.72rem;justify-content:center;padding:6px 2px;text-align:center}
+</style>
+</head>
+<body>
+<div id="sp"></div>
+<div id="login">
+  <button class="ghost themebtn" data-theme-toggle aria-label="Alternar tema">🌓</button>
+  <div class="box">
+    <div class="brand">Catálogo<span class="dot">.</span>Club</div>
+    <p class="muted">Área de membros</p>
+    <input id="pw" type="password" inputmode="numeric" placeholder="Senha" autocomplete="off">
+    <p id="err"></p>
+    <button id="enter" style="width:100%">Entrar</button>
+  </div>
+</div>
+
+<div id="app" class="hidden">
+  <aside>
+    <div class="brand">Catálogo<span class="dot">.</span>Club</div>
+    <div class="menu" data-menu></div>
+    <div class="foot">
+      <button class="ghost" data-theme-toggle>🌓 Tema</button>
+      <button class="ghost" data-out>Sair</button>
+    </div>
+  </aside>
+  <div class="top">
+    <div class="brand">Catálogo<span class="dot">.</span>Club</div>
+    <div style="display:flex;gap:6px">
+      <button class="ghost" data-theme-toggle aria-label="Alternar tema">🌓</button>
+      <button class="ghost" data-out>Sair</button>
+    </div>
+  </div>
+  <main>
+    <div class="head"><div><h1 id="title"></h1><p class="muted" id="sub"></p></div></div>
+    <div id="view"></div>
+  </main>
+  <div class="tabbar" data-menu></div>
+</div>
+
+<script>
+const PASS = "1000", KEY = "catalogo-club-data", TKEY = "catalogo-club-theme";
+const TABS = [
+  { id: "inicio", label: "Início", ic: "⌂", t: "Bem-vindo", s: "Sua área de membros." },
+  { id: "aulas", label: "Aulas", ic: "▶", t: "Aulas", s: "Acompanhe e marque o que já assistiu.", one: "aula" },
+  { id: "dicas", label: "Dicas", ic: "✦", t: "Dicas", s: "Atalhos e ideias rápidas.", one: "dica" },
+  { id: "materiais", label: "Materiais", ic: "❐", t: "Materiais", s: "Arquivos e links para baixar.", one: "material" }
+];
+let tab = "inicio", doneMap = {};
+// CONTEÚDO: peça ao Claude para adicionar itens aqui. Formato: { title: "", desc: "", link: "https://..." }
+const data = { aulas: [
+  { title: "Conhecendo a Catalofy", desc: "", link: "https://youtu.be/CDPxekQbWV0" },
+  { title: "Passo a passo", desc: "", link: "https://youtu.be/RCWQ7suyVOk" }
+], dicas: [
+  { title: "Entenda o mercado de catálogos", desc: "Você fornece um site de catálogo para lojas e empresas. Seu trabalho é levar essa solução para quem ainda não tem uma.", link: "" },
+  { title: "Como funciona na prática", desc: "1. Encontre uma loja ou empresa sem site de catálogo.\n2. Crie um site de catálogo para apresentar.\n3. Entre em contato apresentando o catálogo.\n4. Feche a venda.", link: "" },
+  { title: "Como você ganha", desc: "Dentro da plataforma você escolhe por quanto tempo o catálogo ficará ativo. Se o cliente quiser 1 mês, você coloca esse período e ele paga por ele.\nQuando o prazo termina, o catálogo para de funcionar e só volta a funcionar se o cliente pagar novamente.", link: "" },
+  { title: "Qual valor cobrar", desc: "Sugestão de planos: 1 mês, 3 meses, 6 meses e 12 meses.\n\n• 1 mês: R$30 a R$50\n• 3 meses: R$80 a R$120\n• 6 meses: R$200 a R$300\n• 12 meses: R$400 a R$500", link: "" },
+  { title: "Vantagens do catálogo digital", desc: "Use estes pontos na hora de apresentar para o cliente:\n• Mais alcance: compartilhe por WhatsApp, Instagram ou link, sem depender só de quem passa na loja.\n• Aberto 24h: o cliente consulta quando quiser.\n• Menos custo: sem impressão e sem refazer quando algo muda.\n• Sempre atualizado: preços e estoque corrigidos na hora.\n• Vendas mais rápidas: o cliente já chega sabendo o que quer.\n• Métricas e insights: o dono acompanha os pedidos, quantas pessoas entraram no site, quais produtos foram mais vistos e muito mais.", link: "" },
+  { title: "O que o dono da loja ganha a mais", desc: "• Imagem profissional: a loja passa a ter cara de negócio organizado.\n• Insights: o dono consegue ver quantas pessoas entraram no catálogo e quantos pedidos foram feitos.", link: "" },
+  { title: "Tenha um bom perfil no WhatsApp", desc: "É pelo WhatsApp que você vai apresentar o catálogo e conversar com o cliente. Um perfil bem cuidado passa confiança desde o primeiro contato.", link: "" },
+  { title: "Se for preciso, mande áudio", desc: "Quando o texto não for suficiente, explique falando. O áudio deixa a conversa mais próxima e ajuda a esclarecer dúvidas do cliente.", link: "" }
+], materiais: [] };
+const $ = id => document.getElementById(id);
+const all = s => document.querySelectorAll(s);
+
+try { doneMap = JSON.parse(localStorage.getItem(KEY + "-done") || "{}") || {}; } catch (e) {}
+function save() { try { localStorage.setItem(KEY + "-done", JSON.stringify(doneMap)); } catch (e) {} }
+
+function setTheme(t) { document.documentElement.setAttribute("data-theme", t); try { localStorage.setItem(TKEY, t); } catch (e) {} }
+try { const t = localStorage.getItem(TKEY); if (t === "light" || t === "dark") setTheme(t); } catch (e) {}
+all("[data-theme-toggle]").forEach(b => b.onclick = () =>
+  setTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark"));
+
+function esc(s) { return s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+
+function menu() {
+  all("[data-menu]").forEach(m => {
+    m.innerHTML = TABS.map(t => `<button class="nav ${t.id === tab ? "on" : ""}" data-go="${t.id}"><span class="ic">${t.ic}</span>${t.label}</button>`).join("");
+    m.querySelectorAll("[data-go]").forEach(b => b.onclick = () => { tab = b.dataset.go; render(); });
+  });
+}
+
+function render() { draw(); animate(); }
+function draw() {
+  const T = TABS.find(t => t.id === tab);
+  menu();
+  $("title").textContent = T.t; $("sub").textContent = T.s;
+  data.aulas.forEach(x => x.done = !!doneMap[x.title]);
+  if (tab === "inicio") {
+    const a = data.aulas, done = a.filter(x => x.done).length, pct = a.length ? Math.round(done / a.length * 100) : 0;
+    $("view").innerHTML = `<div class="stats">${TABS.slice(1).map(t =>
+      `<button class="stat" data-go2="${t.id}"><b>${data[t.id].length}</b><span class="muted">${t.label}</span></button>`).join("")}</div>
+      <div class="panel"><div style="display:flex;justify-content:space-between"><strong>Seu progresso</strong><span class="muted">${done}/${a.length} aulas · ${pct}%</span></div>
+      <div class="bar"><i style="width:${pct}%"></i></div></div>`;
+    all("[data-go2]").forEach(b => b.onclick = () => { tab = b.dataset.go2; render(); });
+    return;
+  }
+  const items = data[tab];
+  $("view").innerHTML = items.length ? items.map((it, i) => {
+    const ok = /^https?:\/\//i.test(it.link || "");
+    const lead = tab === "aulas" ? `<button class="chk ${it.done ? "on" : ""}" data-done="${i}" aria-label="Concluir">${it.done ? "✓" : ""}</button>` : `<span class="num">${String(i + 1).padStart(2, "0")}</span>`;
+    return `<div class="row ${it.done ? "done" : ""}">${lead}<div class="body"><h3>${esc(it.title)}</h3>${it.desc ? `<p>${esc(it.desc)}</p>` : ""}</div>
+      <div class="act">${ok ? `<a href="${esc(it.link)}" target="_blank" rel="noopener">${tab === "materiais" ? "Baixar" : "Abrir"}</a>` : ""}</div></div>`;
+  }).join("") : `<div class="empty">Em breve, novos conteúdos por aqui.</div>`;
+}
+
+$("view").addEventListener("click", e => {
+  const k = e.target.closest("[data-done]"); if (!k) return;
+  const t = data.aulas[+k.dataset.done].title;
+  doneMap[t] = !doneMap[t]; save(); draw();
+  const c = document.querySelector('[data-done="' + k.dataset.done + '"]'); if (c) c.classList.add("pop");
+});
+
+let entering = false;
+function enter() {
+  if (entering) return;
+  if ($("pw").value === PASS) {
+    entering = true; $("err").textContent = "";
+    try { sessionStorage.setItem("cc-ok", "1"); } catch (e) {}
+    $("login").classList.add("leaving");
+    setTimeout(() => show(true), 450);
+  } else {
+    $("err").textContent = "Senha incorreta.";
+    const p = $("pw"); p.classList.remove("shake"); void p.offsetWidth; p.classList.add("shake"); p.select();
+  }
+}
+function show(anim) {
+  $("login").classList.add("hidden");
+  $("app").classList.remove("hidden");
+  if (anim) $("app").classList.add("enter");
+  render();
+}
+let io;
+function animate() {
+  const h = $("title"); h.style.animation = "none"; void h.offsetWidth; h.style.animation = "fadeUp .45s ease both";
+  if (io) io.disconnect();
+  io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .08 });
+  all("#view .row, #view .stat, #view .panel").forEach((el, i) => { el.classList.add("reveal"); el.style.setProperty("--d", Math.min(i, 8) * 0.06 + "s"); io.observe(el); });
+  const bi = document.querySelector(".bar i");
+  if (bi) { const w = bi.style.width; bi.style.width = "0"; requestAnimationFrame(() => requestAnimationFrame(() => bi.style.width = w)); }
+  all(".stat b").forEach(b => { const n = +b.textContent; if (!n) return; let s = null; const f = t => { s = s || t; const p = Math.min((t - s) / 700, 1); b.textContent = Math.round(n * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); });
+}
+$("enter").onclick = enter;
+$("pw").addEventListener("keydown", e => { if (e.key === "Enter") enter(); });
+all("[data-out]").forEach(b => b.onclick = () => { try { sessionStorage.removeItem("cc-ok"); } catch (e) {} location.reload(); });
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const r = b.getBoundingClientRect(), d = Math.max(r.width, r.height) * 2, s = document.createElement("span");
+  s.className = "ripple";
+  s.style.cssText = "width:" + d + "px;height:" + d + "px;left:" + (e.clientX - r.left - d / 2) + "px;top:" + (e.clientY - r.top - d / 2) + "px";
+  b.appendChild(s); setTimeout(() => s.remove(), 600);
+});
+const sp = $("sp");
+addEventListener("scroll", () => {
+  const h = document.documentElement.scrollHeight - innerHeight;
+  sp.style.transform = "scaleX(" + (h > 0 ? scrollY / h : 0) + ")";
+}, { passive: true });
+try { if (sessionStorage.getItem("cc-ok") === "1") show(); } catch (e) {}
+</script>
+</body>
+</html>
